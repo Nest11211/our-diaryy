@@ -1,0 +1,235 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ffeef8 0%, #ffe5f1 50%, #ffd9eb 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    perspective: 1500px;
+    padding: 20px;
+}
+
+/* หัวใจลอย */
+.heart {
+    position: fixed;
+    font-size: 35px;
+    opacity: 0.2;
+    animation: floatSlow 20s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes floatSlow {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+        opacity: 0.2;
+    }
+    25% {
+        transform: translateY(-30px) rotate(10deg) scale(1.1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-20px) rotate(-10deg) scale(0.95);
+        opacity: 0.15;
+    }
+    75% {
+        transform: translateY(-35px) rotate(5deg) scale(1.05);
+        opacity: 0.25;
+    }
+}
+
+/* ปกหนังสือ */
+.book-cover {
+    width: 450px;
+    height: 580px;
+    background: linear-gradient(135deg, #d4a574 0%, #c9a66b 50%, #b8956a 100%);
+    border-radius: 18px;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 25px 70px rgba(0, 0, 0, 0.4),
+        inset 0 3px 15px rgba(255, 255, 255, 0.3),
+        inset 0 -8px 25px rgba(0, 0, 0, 0.2);
+    border: 5px solid #8b6f47;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: bookAppear 0.8s ease-out;
+    margin: auto;
+}
+
+@keyframes bookAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8) rotateY(-20deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotateY(0);
+    }
+}
+
+.book-cover:hover {
+    transform: rotateY(5deg) rotateX(-5deg) scale(1.03);
+    box-shadow: 
+        0 35px 90px rgba(0, 0, 0, 0.5),
+        inset 0 3px 15px rgba(255, 255, 255, 0.4);
+}
+
+.book-cover:active {
+    transform: scale(0.98);
+}
+
+/* กรอบตกแต่ง */
+.book-cover::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    right: 30px;
+    bottom: 30px;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+/* เงาแสง */
+.book-cover::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.15) 50%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+/* รูปคู่ */
+.cover-photo-wrapper {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 6px solid white;
+    box-shadow: 
+        0 12px 35px rgba(0, 0, 0, 0.3),
+        0 0 0 3px rgba(139, 111, 71, 0.3);
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+.cover-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.book-cover:hover .cover-photo {
+    transform: scale(1.1);
+}
+
+/* ชื่อ */
+.cover-title {
+    color: #fff;
+    font-size: 46px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    text-shadow: 
+        3px 3px 10px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(255, 255, 255, 0.3);
+    letter-spacing: 3px;
+    z-index: 1;
+    text-align: center;
+}
+
+.cover-subtitle {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 20px;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    font-style: italic;
+    z-index: 1;
+    text-align: center;
+}
+
+/* หัวใจ */
+.cover-heart {
+    font-size: 32px;
+    margin-bottom: 35px;
+    animation: heartBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 5px 15px rgba(255, 105, 180, 0.5));
+    z-index: 1;
+}
+
+@keyframes heartBounce {
+    0%, 100% {
+        transform: scale(1) translateY(0);
+    }
+    25% {
+        transform: scale(1.15) translateY(-5px);
+    }
+    50% {
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* คำแนะนำ */
+.cover-hint {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    font-style: italic;
+    animation: fadeInOut 3s ease-in-out infinite;
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    text-align: center;
+}
+
+@keyframes fadeInOut {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .book-cover {
+        width: 350px;
+        height: 480px;
+        padding: 35px;
+    }
+    
+    .cover-photo-wrapper {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .cover-title {
+        font-size: 36px;
+    }
+    
+    .cover-subtitle {
+        font-size: 16px;
+    }
+}
